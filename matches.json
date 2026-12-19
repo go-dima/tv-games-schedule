@@ -3,10 +3,23 @@
   "windowNote": "17:00–20:00 שעון ישראל (חריגים עד 20:30)",
   "updatedAt": "2026-12-19",
   "footerNote": "בשלישי–חמישי (22–24/12) אין משחקים מהמסגרות האלה בחלון השעות. לוח השידורים מתעדכן מדי שישי בבוקר.",
-  "providerNotes": {
-    "charlton": "ספורט 1–4 ו-6 · 89.9 ₪ לחודש כתוספת אצל ספקי הטלוויזיה (בפרטנר tv+ באפליקציה: 59 ₪ בסיס בשנה הראשונה + 89.9 ₪ צ'רלטון).",
-    "freetv": "ONE, ONE2 וערוצי ספורט 5 כולל 5 לייב ו-5 סטארס · 49.90 ₪ לחודש קבוע ל-2 מסכים, חודש ראשון חינם וללא התחייבות."
-  },
+  "tags": [
+    {
+      "id": "tvclub",
+      "label": "TV Club",
+      "note": "ערוצי הספורט הישראליים ב-TV Club: ספורט 1, 2, 3, 4, ספורט 5, 5+, 5 לייב ו-5 סטארס, ONE ו-ONE2. ספורט 6 לא מופיע ברשימת הערוצים של TV Club."
+    },
+    {
+      "id": "charlton",
+      "label": "צ'רלטון",
+      "note": "ספורט 1–4 ו-6 · 89.9 ₪ לחודש כתוספת אצל ספקי הטלוויזיה (בפרטנר tv+ באפליקציה: 59 ₪ בסיס בשנה הראשונה + 89.9 ₪ צ'רלטון)."
+    },
+    {
+      "id": "freetv",
+      "label": "FreeTV",
+      "note": "ONE, ONE2 וערוצי ספורט 5 כולל 5 לייב ו-5 סטארס · 49.90 ₪ לחודש קבוע ל-2 מסכים, חודש ראשון חינם וללא התחייבות."
+    }
+  ],
   "matches": [
     {
       "day": "שישי, 18/12",
@@ -14,7 +27,10 @@
       "competition": "סרייה א'",
       "match": "פרוזינונה – לאציו",
       "channel": "ONE2",
-      "provider": "freetv",
+      "availableOn": [
+        "freetv",
+        "tvclub"
+      ],
       "featured": false,
       "exception": false
     },
@@ -24,7 +40,10 @@
       "competition": "פרמייר ליג",
       "match": "מנצ'סטר סיטי – האל סיטי",
       "channel": "ספורט 1",
-      "provider": "charlton",
+      "availableOn": [
+        "charlton",
+        "tvclub"
+      ],
       "featured": false,
       "exception": false
     },
@@ -34,7 +53,10 @@
       "competition": "פרמייר ליג",
       "match": "לידס יונייטד – פולהאם",
       "channel": "ספורט 4",
-      "provider": "charlton",
+      "availableOn": [
+        "charlton",
+        "tvclub"
+      ],
       "featured": false,
       "exception": false
     },
@@ -44,7 +66,10 @@
       "competition": "לה ליגה",
       "match": "ולנסיה – אספניול",
       "channel": "ONE",
-      "provider": "freetv",
+      "availableOn": [
+        "freetv",
+        "tvclub"
+      ],
       "featured": false,
       "exception": false
     },
@@ -54,7 +79,10 @@
       "competition": "ליגת העל",
       "match": "מכבי פתח תקווה – בני סכנין",
       "channel": "ספורט 5 סטארס",
-      "provider": "freetv",
+      "availableOn": [
+        "freetv",
+        "tvclub"
+      ],
       "featured": false,
       "exception": false
     },
@@ -64,7 +92,10 @@
       "competition": "ליגת העל",
       "match": "עירוני טבריה – עירוני קריית שמונה",
       "channel": "ספורט 5 לייב",
-      "provider": "freetv",
+      "availableOn": [
+        "freetv",
+        "tvclub"
+      ],
       "featured": false,
       "exception": false
     },
@@ -74,7 +105,10 @@
       "competition": "סרייה א'",
       "match": "מילאן – קומו",
       "channel": "ספורט 4",
-      "provider": "charlton",
+      "availableOn": [
+        "charlton",
+        "tvclub"
+      ],
       "featured": false,
       "exception": false
     },
@@ -84,7 +118,10 @@
       "competition": "פרמייר ליג",
       "match": "ליברפול – טוטנהאם",
       "channel": "ספורט 1",
-      "provider": "charlton",
+      "availableOn": [
+        "charlton",
+        "tvclub"
+      ],
       "featured": true,
       "exception": false
     },
@@ -94,7 +131,10 @@
       "competition": "בונדסליגה",
       "match": "ר.ב. לייפציג – בורוסיה דורטמונד",
       "channel": "ספורט 3",
-      "provider": "charlton",
+      "availableOn": [
+        "charlton",
+        "tvclub"
+      ],
       "featured": true,
       "exception": false
     },
@@ -104,7 +144,10 @@
       "competition": "לה ליגה",
       "match": "אוסאסונה – ויאריאל",
       "channel": "ONE",
-      "provider": "freetv",
+      "availableOn": [
+        "freetv",
+        "tvclub"
+      ],
       "featured": false,
       "exception": false
     },
@@ -114,7 +157,10 @@
       "competition": "ליגת העל",
       "match": "מכבי נתניה – בית\"ר ירושלים",
       "channel": "ספורט 2",
-      "provider": "charlton",
+      "availableOn": [
+        "charlton",
+        "tvclub"
+      ],
       "featured": true,
       "exception": false
     },
@@ -124,7 +170,10 @@
       "competition": "לה ליגה",
       "match": "סלטה ויגו – אתלטיקו מדריד",
       "channel": "ONE",
-      "provider": "freetv",
+      "availableOn": [
+        "freetv",
+        "tvclub"
+      ],
       "featured": true,
       "exception": false
     },
@@ -134,7 +183,10 @@
       "competition": "פרמייר ליג",
       "match": "ארסנל – מנצ'סטר יונייטד",
       "channel": "ספורט 1",
-      "provider": "charlton",
+      "availableOn": [
+        "charlton",
+        "tvclub"
+      ],
       "featured": true,
       "exception": false
     },
@@ -144,7 +196,9 @@
       "competition": "סרייה א'",
       "match": "גנואה – אודינזה",
       "channel": "ספורט 6",
-      "provider": "charlton",
+      "availableOn": [
+        "charlton"
+      ],
       "featured": false,
       "exception": false
     },
@@ -154,7 +208,10 @@
       "competition": "לה ליגה",
       "match": "אלאבס – אלצ'ה",
       "channel": "ONE",
-      "provider": "freetv",
+      "availableOn": [
+        "freetv",
+        "tvclub"
+      ],
       "featured": false,
       "exception": false
     },
@@ -164,7 +221,10 @@
       "competition": "ליגת העל",
       "match": "הפועל באר שבע – הפועל רמת גן",
       "channel": "ספורט 2",
-      "provider": "charlton",
+      "availableOn": [
+        "charlton",
+        "tvclub"
+      ],
       "featured": false,
       "exception": true
     },
@@ -174,7 +234,10 @@
       "competition": "ליגת העל",
       "match": "מכבי חיפה – מכבי תל אביב",
       "channel": "ספורט 5",
-      "provider": "freetv",
+      "availableOn": [
+        "freetv",
+        "tvclub"
+      ],
       "featured": true,
       "exception": true
     }
