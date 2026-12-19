@@ -1,6 +1,6 @@
 # tv-games-schedule
 
-Weekly Hebrew football watch guide (צ'רלטון & FreeTV), published as a static page on GitHub Pages.
+Weekly Hebrew football watch guide, with one tab per availability tag (e.g. TV Club, צ'רלטון, FreeTV), published as a static page on GitHub Pages.
 
 The UI is plain HTML/CSS/vanilla JS (no build step) and reads all content from a single data file, `matches.json`, at the repo root. Weekly updates only need to change `matches.json`.
 
@@ -21,10 +21,11 @@ The UI is plain HTML/CSS/vanilla JS (no build step) and reads all content from a
   "windowNote": "17:00–20:00 שעון ישראל (חריגים עד 20:30)",
   "updatedAt": "2026-12-19",
   "footerNote": "לוח השידורים מתעדכן מדי שישי בבוקר.",
-  "providerNotes": {
-    "charlton": "ערוצי ספורט 1–4 של צ'רלטון.",
-    "freetv": "שידורים פתוחים וערוצי FreeTV."
-  },
+  "tags": [
+    { "id": "tvclub", "label": "TV Club", "note": "..." },
+    { "id": "charlton", "label": "צ'רלטון", "note": "..." },
+    { "id": "freetv", "label": "FreeTV", "note": "..." }
+  ],
   "matches": [
     {
       "day": "שבת, 19/12",
@@ -32,7 +33,7 @@ The UI is plain HTML/CSS/vanilla JS (no build step) and reads all content from a
       "competition": "פרמייר ליג",
       "match": "ליברפול – טוטנהאם",
       "channel": "ספורט 1",
-      "provider": "charlton",
+      "availableOn": ["charlton", "tvclub"],
       "featured": true,
       "exception": false
     }
@@ -46,17 +47,22 @@ The UI is plain HTML/CSS/vanilla JS (no build step) and reads all content from a
 | `windowNote` | string | Shown under the week label |
 | `updatedAt` | string | `YYYY-MM-DD` is displayed as `DD/MM/YYYY` after "עודכן:"; any other text is shown as-is |
 | `footerNote` | string | Footer text |
-| `providerNotes.charlton` / `providerNotes.freetv` | string | Note above the matches of each tab; hidden if empty |
+| `tags` | array of `{ id, label, note }` | One tab per entry, in array order (the first entry is the rightmost tab and the default selection). If missing or empty, the tab bar is hidden and an empty-state message is shown |
+| `tags[].id` | string | Tag id, referenced by `matches[].availableOn` |
+| `tags[].label` | string | Tab label (falls back to the id) |
+| `tags[].note` | string | Note shown above the matches of that tab; hidden if empty or missing |
 | `matches[].day` | string | Day heading; days are grouped in the order they first appear in the list |
 | `matches[].time` | string | Kickoff time, e.g. `"19:30"` |
 | `matches[].competition` | string | Competition name |
 | `matches[].match` | string | Teams |
 | `matches[].channel` | string | Broadcast channel |
-| `matches[].provider` | `"charlton"` \| `"freetv"` | Which tab the match appears in |
+| `matches[].availableOn` | string[] | Tag ids where the match is available; the match appears in every tab whose `tags[].id` is in this list |
 | `matches[].featured` | boolean | Shows the "משחק מרכזי" badge |
 | `matches[].exception` | boolean | Shows the "חריג" badge |
 
-The tab counters are computed from the matches, so they don't need to be stored.
+The tab counters are computed from the matches, so they don't need to be stored. A match can appear in several tabs (for example TV Club and צ'רלטון).
+
+The previous schema (`providerNotes` + `matches[].provider`) is no longer used.
 
 ## GitHub Pages
 

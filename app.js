@@ -1,13 +1,9 @@
 (function () {
   "use strict";
 
-  var PROVIDERS = [
-    { id: "charlton", label: "צ'רלטון" },
-    { id: "freetv", label: "FreeTV" }
-  ];
-
   var data = null;
-  var current = "charlton";
+  var tags = [];
+  var current = null; // index into tags
 
   var tabsEl = document.getElementById("tabs");
   var panel = document.getElementById("panel");
@@ -27,14 +23,25 @@
 
   function formatDate(value) {
     if (!value) return "";
-    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
+    var m = /^(d{4})-(d{2})-(d{2})$/.exec(value);
     return m ? m[3] + "/" + m[2] + "/" + m[1] : value;
   }
 
-  function matchesFor(provider) {
-    return (data.matches || []).filter(function (m) {
-      return m && m.provider === provider;
-    });
+  function normalizeTags(list) {
+    if (!Array.isArray(list)) return [];
+    return list
+      .filter(function (t) { return t && t.id != null && t.id !== ""; })
+      .map(function (t) {
+        return { id: String(t.id), label: t.label ? String(t.label) : String(t.id), note: t.note };
+      });
+  }
+
+  function isAvailableOn(m, tagId) {
+    return !!m && Array.isArray(m.availableOn) && m.availableOn.indexOf(tagId) !== -1;
+  }
+
+  function matchesFor(tagId) {
+    return data.matches.filter(function (m) { return isAvailableOn(m, tagId); });
   }
 
   function groupByDay(matches) {
@@ -70,25 +77,56 @@
     return li;
   }
 
+  function buildTabs() {
+    tabsEl.textContent = "";
+    tags.forEach(function (t, i) {
+      var tab = el("button", "tab");
+      tab.type = "button";
+      tab.id = "tab-" + i;
+      tab.setAttribute("role", "tab");
+      tab.setAttribute("aria-controls", "panel");
+      tab.setAttribute("aria-selected", "false");
+      tab.tabIndex = -1;
+      tab.dataset.index = String(i);
+      tab.appendChild(el("span", "tab-label", t.label));
+      tab.appendChild(el("span", "count", "0"));
+      tabsEl.appendChild(tab);
+    });
+    tabsEl.hidden = !tags.length;
+  }
+
+  function scrollTabIntoView(tab) {
+    if (tabsEl.scrollWidth <= tabsEl.clientWidth) return;
+    var t = tab.getBoundingClientRect();
+    var c = tabsEl.getBoundingClientRect();
+    if (t.left < c.left) tabsEl.scrollLeft -= c.left - t.left + 8;
+    else if (t.right > c.right) tabsEl.scrollLeft += t.right - c.right + 8;
+  }
+
   function render() {
-    PROVIDERS.forEach(function (p) {
-      var tab = document.getElementById("tab-" + p.id);
-      var selected = p.id === current;
+    if (!tags.length) {
+      panel.removeAttribute("aria-labelledby");
+      panel.textContent = "";
+      panel.appendChild(el("p", "state", "אין תגיות זמינות להצגה השבוע."));
+      return;
+    }
+
+    var active = tags[current];
+    Array.prototype.forEach.call(tabsEl.children, function (tab, i) {
+      var selected = i === current;
       tab.setAttribute("aria-selected", selected ? "true" : "false");
       tab.tabIndex = selected ? 0 : -1;
-      document.getElementById("count-" + p.id).textContent = matchesFor(p.id).length;
+      tab.querySelector(".count").textContent = matchesFor(tags[i].id).length;
     });
     panel.setAttribute("aria-labelledby", "tab-" + current);
 
     panel.textContent = "";
 
-    var note = data.providerNotes && data.providerNotes[current];
-    if (note) panel.appendChild(el("p", "provider-note", note));
+    if (active.note) panel.appendChild(el("p", "tag-note", active.note));
 
-    var matches = matchesFor(current);
+    var matches = matchesFor(active.id);
     if (!matches.length) {
-      var label = PROVIDERS.filter(function (p) { return p.id === current; })[0].label;
-      panel.appendChild(el("p", "state", "אין משחקים ב-" + label + " השבוע."));
+      panel.appendChild(el("p", "state", "אין משחקים ב-" + active.label + " השבוע."));
       return;
     }
 
@@ -102,26 +140,35 @@
     });
   }
 
-  function select(provider) {
-    current = provider;
+  function select(index, focus) {
+    if (!tags.length) return;
+    current = (index + tags.length) % tags.length;
     render();
+    var tab = document.getElementById("tab-" + current);
+    if (focus && tab) tab.focus();
+    if (tab) scrollTabIntoView(tab);
   }
 
   tabsEl.addEventListener("click", function (e) {
     var tab = e.target.closest(".tab");
-    if (tab) select(tab.dataset.provider);
+    if (tab) select(Number(tab.dataset.index), false);
   });
 
   tabsEl.addEventListener("keydown", function (e) {
-    if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+    var next;
+    // RTL: ArrowLeft moves to the next tab (visually to the left), ArrowRight to the previous.
+    if (e.key === "ArrowLeft") next = current + 1;
+    else if (e.key === "ArrowRight") next = current - 1;
+    else if (e.key === "Home") next = 0;
+    else if (e.key === "End") next = tags.length - 1;
+    else return;
     e.preventDefault();
-    var next = current === "charlton" ? "freetv" : "charlton";
-    select(next);
-    document.getElementById("tab-" + next).focus();
+    select(next, true);
   });
 
   function showError() {
     tabsEl.hidden = true;
+    panel.removeAttribute("aria-labelledby");
     panel.textContent = "";
     panel.appendChild(el("p", "state is-error", "לא ניתן לטעון את לוח המשחקים. נסו לרענן את הדף."));
   }
@@ -134,13 +181,15 @@
     .then(function (json) {
       data = json || {};
       if (!Array.isArray(data.matches)) data.matches = [];
+      tags = normalizeTags(data.tags);
+      current = tags.length ? 0 : null;
 
       setText("week-label", data.weekLabel);
       setText("window-note", data.windowNote);
       setText("footer-note", data.footerNote);
       setText("updated-at", data.updatedAt ? "עודכן: " + formatDate(data.updatedAt) : "");
 
-      tabsEl.hidden = false;
+      buildTabs();
       render();
     })
     .catch(showError);

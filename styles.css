@@ -62,6 +62,7 @@ body {
 .tabs {
   display: flex;
   justify-content: flex-start;
+  flex-wrap: wrap;
   gap: 8px;
   padding-block: 8px;
   position: sticky;
@@ -71,7 +72,7 @@ body {
 }
 
 .tab {
-  flex: 1 1 0;
+  flex: 1 0 auto;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -83,6 +84,7 @@ body {
   color: var(--text);
   font: inherit;
   font-weight: 700;
+  white-space: nowrap;
   cursor: pointer;
 }
 
@@ -111,8 +113,10 @@ body {
 }
 
 .panel { padding-block: 8px 24px; }
+.panel:focus { outline: none; }
+.panel:focus-visible { outline: 3px solid #7cc39a; outline-offset: -3px; }
 
-.provider-note {
+.tag-note {
   margin: 4px 0 14px;
   padding: 10px 14px;
   border-inline-start: 4px solid var(--accent);
@@ -214,7 +218,18 @@ body {
 
 .site-footer p { margin: 6px 0 0; }
 
+/* Phones: compact tabs so the three current tabs fit on one row down to ~340px */
+@media (max-width: 480px) {
+  .tabs { gap: 6px; }
+  .tab { padding: 9px 10px; gap: 6px; font-size: 0.95rem; }
+}
+
+@media (max-width: 340px) {
+  .tabs { padding-inline: 10px; gap: 5px; }
+  .tab { padding: 8px 8px; gap: 5px; font-size: 0.9rem; }
+}
+
 @media (min-width: 600px) {
-  .tab { flex: 0 0 auto; min-inline-size: 180px; }
+  .tab { min-inline-size: 160px; }
   .site-title { font-size: 1.8rem; }
 }

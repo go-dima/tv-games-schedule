@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:,">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -17,16 +18,10 @@
     <p id="window-note" class="window-note" hidden></p>
   </header>
 
-  <nav id="tabs" class="tabs" role="tablist" aria-label="ספקי שידור" hidden>
-    <button class="tab" role="tab" id="tab-charlton" aria-controls="panel" aria-selected="true" data-provider="charlton">
-      צ'רלטון <span class="count" id="count-charlton">0</span>
-    </button>
-    <button class="tab" role="tab" id="tab-freetv" aria-controls="panel" aria-selected="false" tabindex="-1" data-provider="freetv">
-      FreeTV <span class="count" id="count-freetv">0</span>
-    </button>
-  </nav>
+  <!-- Tabs are rendered by app.js from the "tags" array in matches.json (in array order, right-aligned in RTL). -->
+  <nav id="tabs" class="tabs" role="tablist" aria-label="זמינות שידור" hidden></nav>
 
-  <main id="panel" class="panel" role="tabpanel" aria-labelledby="tab-charlton" aria-live="polite">
+  <main id="panel" class="panel" role="tabpanel" aria-live="polite" tabindex="0">
     <p class="state">טוען את לוח המשחקים…</p>
   </main>
 
