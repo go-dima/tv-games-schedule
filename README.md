@@ -10,7 +10,7 @@ The UI is plain HTML/CSS/vanilla JS (no build step) and reads all content from a
 | --- | --- |
 | `index.html` | Page structure (Hebrew, RTL) |
 | `styles.css` | Mobile-first RTL styling |
-| `app.js` | Loads `matches.json` and renders tabs, days and matches |
+| `app.js` | Loads `matches.json` and renders tabs, league toggles, days and matches |
 | `matches.json` | The week's match data |
 
 ## `matches.json` schema
@@ -59,6 +59,15 @@ The UI is plain HTML/CSS/vanilla JS (no build step) and reads all content from a
 | `matches[].availableOn` | string[] | Tag ids where the match is available; the match appears in every tab whose `tags[].id` is in this list |
 | `matches[].featured` | boolean | Shows the "משחק מרכזי" badge |
 | `matches[].exception` | boolean | Shows the "חריג" badge |
+
+## League toggles
+
+Under the provider tabs there is a row of league toggles, one per unique non-empty `matches[].competition` value, in the order the leagues first appear in the file. No extra field is needed in `matches.json`; keep league spelling consistent from week to week so a saved choice keeps matching.
+
+- The row always shows all of the week's leagues, whichever provider tab is active.
+- Every league starts **on**. Turning a league off hides its matches in every tab, and every tab's counter then counts only matches from leagues that are on.
+- Turned-off leagues are saved in the browser's `localStorage` under the key `disabledLeagues` (a JSON array of competition names), so the choice survives reloads. Because only turned-off leagues are stored, a league that appears for the first time in a later week starts on.
+- If the active tab has matches but all of them are hidden by the league filter, the page shows "אין משחקים בליגות שנבחרו." with a "הצג את כל הליגות" button that turns every league back on.
 
 The tab counters are computed from the matches, so they don't need to be stored. A match can appear in several tabs (for example TV Club and צ'רלטון).
 

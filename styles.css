@@ -27,7 +27,7 @@ body {
   text-align: start;
 }
 
-.site-header, .tabs, .panel, .site-footer {
+.site-header, .tabs, .league-filters, .panel, .site-footer {
   max-inline-size: 720px;
   margin-inline: auto;
   padding-inline: 16px;
@@ -111,6 +111,73 @@ body {
   background: rgba(255, 255, 255, 0.22);
   color: #fff;
 }
+
+/* League toggles: sit under the provider tabs, first league at the right, wrap on narrow screens */
+.league-filters {
+  display: flex;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding-block: 2px 8px;
+}
+
+.league-filters::before {
+  content: "ליגות:";
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 500;
+  margin-inline-end: 2px;
+}
+
+.league-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.league-toggle::before {
+  content: "✓";
+  font-size: 0.8em;
+  line-height: 1;
+}
+
+.league-toggle[aria-pressed="false"] {
+  border-color: var(--border);
+  border-style: dashed;
+  background: var(--surface);
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.league-toggle[aria-pressed="false"]::before { content: "✕"; text-decoration: none; }
+
+.league-toggle:focus-visible { outline: 3px solid #7cc39a; outline-offset: 2px; }
+
+.reset-leagues {
+  display: block;
+  margin: 12px auto 0;
+  padding: 8px 16px;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.reset-leagues:focus-visible { outline: 3px solid #7cc39a; outline-offset: 2px; }
 
 .panel { padding-block: 8px 24px; }
 .panel:focus { outline: none; }
@@ -222,6 +289,7 @@ body {
 @media (max-width: 480px) {
   .tabs { gap: 6px; }
   .tab { padding: 9px 10px; gap: 6px; font-size: 0.95rem; }
+  .league-toggle { padding: 4px 10px; font-size: 0.85rem; }
 }
 
 @media (max-width: 340px) {

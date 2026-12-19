@@ -4,8 +4,13 @@
   var data = null;
   var tags = [];
   var current = null; // index into tags
+  var leagues = []; // unique non-empty competition values, in order of first appearance
+  var disabledLeagues = []; // persisted in localStorage, so leagues new in a later week start ON
+
+  var STORAGE_KEY = "disabledLeagues";
 
   var tabsEl = document.getElementById("tabs");
+  var leaguesEl = document.getElementById("league-filters");
   var panel = document.getElementById("panel");
 
   function el(tag, className, text) {
@@ -40,7 +45,53 @@
     return !!m && Array.isArray(m.availableOn) && m.availableOn.indexOf(tagId) !== -1;
   }
 
+  function leagueOf(m) {
+    return m && m.competition != null ? String(m.competition).trim() : "";
+  }
+
+  function collectLeagues() {
+    var seen = [];
+    data.matches.forEach(function (m) {
+      var league = leagueOf(m);
+      if (league && seen.indexOf(league) === -1) seen.push(league);
+    });
+    return seen;
+  }
+
+  function loadDisabledLeagues() {
+    try {
+      var parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      if (!Array.isArray(parsed)) return [];
+      return parsed.filter(function (x) { return typeof x === "string"; });
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function saveDisabledLeagues() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(disabledLeagues));
+    } catch (e) {
+      // Storage unavailable (private mode, blocked, quota): keep the choice for this visit only.
+    }
+  }
+
+  function isLeagueEnabled(m) {
+    var league = leagueOf(m);
+    // Matches without a competition are not tied to any toggle, so they always show.
+    return !league || disabledLeagues.indexOf(league) === -1;
+  }
+
+  function hasDisabledLeague() {
+    return leagues.some(function (l) { return disabledLeagues.indexOf(l) !== -1; });
+  }
+
+  // Matches of a tab after applying the league filter (used for the list and the tab counts).
   function matchesFor(tagId) {
+    return data.matches.filter(function (m) { return isAvailableOn(m, tagId) && isLeagueEnabled(m); });
+  }
+
+  function unfilteredMatchesFor(tagId) {
     return data.matches.filter(function (m) { return isAvailableOn(m, tagId); });
   }
 
@@ -95,6 +146,52 @@
     tabsEl.hidden = !tags.length;
   }
 
+  function buildLeagueFilters() {
+    leaguesEl.textContent = "";
+    leagues.forEach(function (league) {
+      var btn = el("button", "league-toggle", league);
+      btn.type = "button";
+      btn.dataset.league = league;
+      leaguesEl.appendChild(btn);
+    });
+    leaguesEl.hidden = !tags.length || !leagues.length;
+    updateLeagueButtons();
+  }
+
+  function updateLeagueButtons() {
+    Array.prototype.forEach.call(leaguesEl.children, function (btn) {
+      var on = disabledLeagues.indexOf(btn.dataset.league) === -1;
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+
+  function toggleLeague(league) {
+    var i = disabledLeagues.indexOf(league);
+    if (i === -1) disabledLeagues.push(league);
+    else disabledLeagues.splice(i, 1);
+    saveDisabledLeagues();
+    updateLeagueButtons();
+    render();
+  }
+
+  function enableAllLeagues() {
+    disabledLeagues = [];
+    saveDisabledLeagues();
+    updateLeagueButtons();
+    render();
+    var first = leaguesEl.querySelector(".league-toggle");
+    if (first) first.focus();
+  }
+
+  leaguesEl.addEventListener("click", function (e) {
+    var btn = e.target.closest(".league-toggle");
+    if (btn) toggleLeague(btn.dataset.league);
+  });
+
+  panel.addEventListener("click", function (e) {
+    if (e.target.closest(".reset-leagues")) enableAllLeagues();
+  });
+
   function scrollTabIntoView(tab) {
     if (tabsEl.scrollWidth <= tabsEl.clientWidth) return;
     var t = tab.getBoundingClientRect();
@@ -105,6 +202,7 @@
 
   function render() {
     if (!tags.length) {
+      leaguesEl.hidden = true;
       panel.removeAttribute("aria-labelledby");
       panel.textContent = "";
       panel.appendChild(el("p", "state", "אין תגיות זמינות להצגה השבוע."));
@@ -126,7 +224,16 @@
 
     var matches = matchesFor(active.id);
     if (!matches.length) {
-      panel.appendChild(el("p", "state", "אין משחקים ב-" + active.label + " השבוע."));
+      if (hasDisabledLeague() && unfilteredMatchesFor(active.id).length) {
+        var empty = el("div", "state is-filtered");
+        empty.appendChild(el("p", "state-text", "אין משחקים בליגות שנבחרו."));
+        var reset = el("button", "reset-leagues", "הצג את כל הליגות");
+        reset.type = "button";
+        empty.appendChild(reset);
+        panel.appendChild(empty);
+      } else {
+        panel.appendChild(el("p", "state", "אין משחקים ב-" + active.label + " השבוע."));
+      }
       return;
     }
 
@@ -168,6 +275,7 @@
 
   function showError() {
     tabsEl.hidden = true;
+    leaguesEl.hidden = true;
     panel.removeAttribute("aria-labelledby");
     panel.textContent = "";
     panel.appendChild(el("p", "state is-error", "לא ניתן לטעון את לוח המשחקים. נסו לרענן את הדף."));
@@ -183,6 +291,8 @@
       if (!Array.isArray(data.matches)) data.matches = [];
       tags = normalizeTags(data.tags);
       current = tags.length ? 0 : null;
+      leagues = collectLeagues();
+      disabledLeagues = loadDisabledLeagues();
 
       setText("week-label", data.weekLabel);
       setText("window-note", data.windowNote);
@@ -190,6 +300,7 @@
       setText("updated-at", data.updatedAt ? "עודכן: " + formatDate(data.updatedAt) : "");
 
       buildTabs();
+      buildLeagueFilters();
       render();
     })
     .catch(showError);
