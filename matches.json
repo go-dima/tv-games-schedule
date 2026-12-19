@@ -2,18 +2,78 @@
   "weekLabel": "18–24 בדצמבר 2026",
   "windowNote": "17:00–20:00 שעון ישראל (חריגים עד 20:30)",
   "updatedAt": "2026-12-19",
-  "footerNote": "לוח השידורים מתעדכן מדי שישי בבוקר.",
+  "footerNote": "בשלישי–חמישי (22–24/12) אין משחקים מהמסגרות האלה בחלון השעות. לוח השידורים מתעדכן מדי שישי בבוקר.",
   "providerNotes": {
-    "charlton": "ערוצי ספורט 1–4 של צ'רלטון.",
-    "freetv": "שידורים פתוחים וערוצי FreeTV."
+    "charlton": "ספורט 1–4 ו-6 · 89.9 ₪ לחודש כתוספת אצל ספקי הטלוויזיה (בפרטנר tv+ באפליקציה: 59 ₪ בסיס בשנה הראשונה + 89.9 ₪ צ'רלטון).",
+    "freetv": "ONE, ONE2 וערוצי ספורט 5 כולל 5 לייב ו-5 סטארס · 49.90 ₪ לחודש קבוע ל-2 מסכים, חודש ראשון חינם וללא התחייבות."
   },
   "matches": [
+    {
+      "day": "שישי, 18/12",
+      "time": "19:30",
+      "competition": "סרייה א'",
+      "match": "פרוזינונה – לאציו",
+      "channel": "ONE2",
+      "provider": "freetv",
+      "featured": false,
+      "exception": false
+    },
     {
       "day": "שבת, 19/12",
       "time": "17:00",
       "competition": "פרמייר ליג",
-      "match": "ארסנל – אברטון",
-      "channel": "ספורט 2",
+      "match": "מנצ'סטר סיטי – האל סיטי",
+      "channel": "ספורט 1",
+      "provider": "charlton",
+      "featured": false,
+      "exception": false
+    },
+    {
+      "day": "שבת, 19/12",
+      "time": "17:00",
+      "competition": "פרמייר ליג",
+      "match": "לידס יונייטד – פולהאם",
+      "channel": "ספורט 4",
+      "provider": "charlton",
+      "featured": false,
+      "exception": false
+    },
+    {
+      "day": "שבת, 19/12",
+      "time": "17:15",
+      "competition": "לה ליגה",
+      "match": "ולנסיה – אספניול",
+      "channel": "ONE",
+      "provider": "freetv",
+      "featured": false,
+      "exception": false
+    },
+    {
+      "day": "שבת, 19/12",
+      "time": "18:00",
+      "competition": "ליגת העל",
+      "match": "מכבי פתח תקווה – בני סכנין",
+      "channel": "ספורט 5 סטארס",
+      "provider": "freetv",
+      "featured": false,
+      "exception": false
+    },
+    {
+      "day": "שבת, 19/12",
+      "time": "18:00",
+      "competition": "ליגת העל",
+      "match": "עירוני טבריה – עירוני קריית שמונה",
+      "channel": "ספורט 5 לייב",
+      "provider": "freetv",
+      "featured": false,
+      "exception": false
+    },
+    {
+      "day": "שבת, 19/12",
+      "time": "19:00",
+      "competition": "סרייה א'",
+      "match": "מילאן – קומו",
+      "channel": "ספורט 4",
       "provider": "charlton",
       "featured": false,
       "exception": false
@@ -30,33 +90,93 @@
     },
     {
       "day": "שבת, 19/12",
-      "time": "18:00",
+      "time": "19:30",
+      "competition": "בונדסליגה",
+      "match": "ר.ב. לייפציג – בורוסיה דורטמונד",
+      "channel": "ספורט 3",
+      "provider": "charlton",
+      "featured": true,
+      "exception": false
+    },
+    {
+      "day": "שבת, 19/12",
+      "time": "19:30",
       "competition": "לה ליגה",
-      "match": "ריאל מדריד – סביליה",
-      "channel": "כאן 11",
+      "match": "אוסאסונה – ויאריאל",
+      "channel": "ONE",
       "provider": "freetv",
       "featured": false,
       "exception": false
     },
     {
+      "day": "שבת, 19/12",
+      "time": "19:30",
+      "competition": "ליגת העל",
+      "match": "מכבי נתניה – בית\"ר ירושלים",
+      "channel": "ספורט 2",
+      "provider": "charlton",
+      "featured": true,
+      "exception": false
+    },
+    {
       "day": "ראשון, 20/12",
-      "time": "20:30",
-      "competition": "סרייה א'",
-      "match": "יובנטוס – רומא",
-      "channel": "ערוץ הספורט",
+      "time": "17:15",
+      "competition": "לה ליגה",
+      "match": "סלטה ויגו – אתלטיקו מדריד",
+      "channel": "ONE",
       "provider": "freetv",
-      "featured": false,
-      "exception": true
+      "featured": true,
+      "exception": false
+    },
+    {
+      "day": "ראשון, 20/12",
+      "time": "18:30",
+      "competition": "פרמייר ליג",
+      "match": "ארסנל – מנצ'סטר יונייטד",
+      "channel": "ספורט 1",
+      "provider": "charlton",
+      "featured": true,
+      "exception": false
     },
     {
       "day": "ראשון, 20/12",
       "time": "19:00",
-      "competition": "בונדסליגה",
-      "match": "באיירן מינכן – לייפציג",
-      "channel": "ספורט 3",
+      "competition": "סרייה א'",
+      "match": "גנואה – אודינזה",
+      "channel": "ספורט 6",
       "provider": "charlton",
       "featured": false,
       "exception": false
+    },
+    {
+      "day": "ראשון, 20/12",
+      "time": "19:30",
+      "competition": "לה ליגה",
+      "match": "אלאבס – אלצ'ה",
+      "channel": "ONE",
+      "provider": "freetv",
+      "featured": false,
+      "exception": false
+    },
+    {
+      "day": "ראשון, 20/12",
+      "time": "20:15",
+      "competition": "ליגת העל",
+      "match": "הפועל באר שבע – הפועל רמת גן",
+      "channel": "ספורט 2",
+      "provider": "charlton",
+      "featured": false,
+      "exception": true
+    },
+    {
+      "day": "שני, 21/12",
+      "time": "20:30",
+      "competition": "ליגת העל",
+      "match": "מכבי חיפה – מכבי תל אביב",
+      "channel": "ספורט 5",
+      "provider": "freetv",
+      "featured": true,
+      "exception": true
     }
   ]
 }
