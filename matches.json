@@ -1,0 +1,62 @@
+{
+  "weekLabel": "18–24 בדצמבר 2026",
+  "windowNote": "17:00–20:00 שעון ישראל (חריגים עד 20:30)",
+  "updatedAt": "2026-12-19",
+  "footerNote": "לוח השידורים מתעדכן מדי שישי בבוקר.",
+  "providerNotes": {
+    "charlton": "ערוצי ספורט 1–4 של צ'רלטון.",
+    "freetv": "שידורים פתוחים וערוצי FreeTV."
+  },
+  "matches": [
+    {
+      "day": "שבת, 19/12",
+      "time": "17:00",
+      "competition": "פרמייר ליג",
+      "match": "ארסנל – אברטון",
+      "channel": "ספורט 2",
+      "provider": "charlton",
+      "featured": false,
+      "exception": false
+    },
+    {
+      "day": "שבת, 19/12",
+      "time": "19:30",
+      "competition": "פרמייר ליג",
+      "match": "ליברפול – טוטנהאם",
+      "channel": "ספורט 1",
+      "provider": "charlton",
+      "featured": true,
+      "exception": false
+    },
+    {
+      "day": "שבת, 19/12",
+      "time": "18:00",
+      "competition": "לה ליגה",
+      "match": "ריאל מדריד – סביליה",
+      "channel": "כאן 11",
+      "provider": "freetv",
+      "featured": false,
+      "exception": false
+    },
+    {
+      "day": "ראשון, 20/12",
+      "time": "20:30",
+      "competition": "סרייה א'",
+      "match": "יובנטוס – רומא",
+      "channel": "ערוץ הספורט",
+      "provider": "freetv",
+      "featured": false,
+      "exception": true
+    },
+    {
+      "day": "ראשון, 20/12",
+      "time": "19:00",
+      "competition": "בונדסליגה",
+      "match": "באיירן מינכן – לייפציג",
+      "channel": "ספורט 3",
+      "provider": "charlton",
+      "featured": false,
+      "exception": false
+    }
+  ]
+}
