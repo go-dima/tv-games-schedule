@@ -6,8 +6,12 @@
   var current = null; // index into tags
   var leagues = []; // unique non-empty competition values, in order of first appearance
   var disabledLeagues = []; // persisted in localStorage, so leagues new in a later week start ON
+  var lastTimeKey = ""; // Israel date + passed-match set, used to re-render only when time changes the display
 
   var STORAGE_KEY = "disabledLeagues";
+  var TIME_ZONE = "Asia/Jerusalem";
+  var PASSED_AFTER_MINUTES = 120; // a match counts as passed 2 hours after kickoff
+  var REFRESH_MS = 60 * 1000;
 
   var tabsEl = document.getElementById("tabs");
   var leaguesEl = document.getElementById("league-filters");
@@ -28,8 +32,62 @@
 
   function formatDate(value) {
     if (!value) return "";
-    var m = /^(d{4})-(d{2})-(d{2})$/.exec(value);
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
     return m ? m[3] + "/" + m[2] + "/" + m[1] : value;
+  }
+
+  function pad2(n) {
+    return (n < 10 ? "0" : "") + n;
+  }
+
+  // Current date/time in Israel, independent of the device time zone.
+  function israelNow() {
+    var parts = {};
+    new Intl.DateTimeFormat("en-GB", {
+      timeZone: TIME_ZONE,
+      year: "numeric", month: "2-digit", day: "2-digit",
+      hour: "2-digit", minute: "2-digit", hourCycle: "h23"
+    }).formatToParts(new Date()).forEach(function (p) { parts[p.type] = p.value; });
+    var hour = Number(parts.hour) % 24;
+    return {
+      date: parts.year + "-" + parts.month + "-" + parts.day,
+      minutes: hour * 60 + Number(parts.minute)
+    };
+  }
+
+  // "YYYY-MM-DD" of the match day. The "day" field has no year ("שבת, 19/12"),
+  // so the year comes from updatedAt, adjusted when the week crosses December -> January.
+  // Returns null when the date can't be determined (the match is then kept as-is).
+  function matchDate(m) {
+    var dm = /(\d{1,2})\/(\d{1,2})(?!\/)/.exec(String((m && m.day) || ""));
+    var ym = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(data.updatedAt || ""));
+    if (!dm || !ym) return null;
+    var day = Number(dm[1]), month = Number(dm[2]);
+    if (month < 1 || month > 12 || day < 1 || day > 31) return null;
+    var year = Number(ym[1]), refMonth = Number(ym[2]);
+    if (refMonth >= 11 && month <= 2) year += 1;
+    else if (refMonth <= 2 && month >= 11) year -= 1;
+    return year + "-" + pad2(month) + "-" + pad2(day);
+  }
+
+  function kickoffMinutes(m) {
+    var tm = /^(\d{1,2}):(\d{2})$/.exec(String((m && m.time) || "").trim());
+    if (!tm) return null;
+    var h = Number(tm[1]), min = Number(tm[2]);
+    if (h > 23 || min > 59) return null;
+    return h * 60 + min;
+  }
+
+  // ISO date strings compare correctly as strings.
+  function isPastDay(m, now) {
+    var d = matchDate(m);
+    return d !== null && d < now.date;
+  }
+
+  function isPassed(m, now) {
+    var d = matchDate(m);
+    var k = kickoffMinutes(m);
+    return d !== null && k !== null && d === now.date && now.minutes >= k + PASSED_AFTER_MINUTES;
   }
 
   function normalizeTags(list) {
@@ -86,13 +144,21 @@
     return leagues.some(function (l) { return disabledLeagues.indexOf(l) !== -1; });
   }
 
-  // Matches of a tab after applying the league filter (used for the list and the tab counts).
-  function matchesFor(tagId) {
-    return data.matches.filter(function (m) { return isAvailableOn(m, tagId) && isLeagueEnabled(m); });
+  // Matches of a tab from today onward, before the league filter.
+  function upcomingMatchesFor(tagId, now) {
+    return data.matches.filter(function (m) {
+      return isAvailableOn(m, tagId) && !isPastDay(m, now);
+    });
   }
 
-  function unfilteredMatchesFor(tagId) {
-    return data.matches.filter(function (m) { return isAvailableOn(m, tagId); });
+  // Matches of a tab after applying the day and league filters (used for the list and the tab counts).
+  function matchesFor(tagId, now) {
+    return upcomingMatchesFor(tagId, now).filter(isLeagueEnabled);
+  }
+
+  // True when the week has matches but all of them are on days before today.
+  function isWeekOver(now) {
+    return data.matches.length > 0 && data.matches.every(function (m) { return isPastDay(m, now); });
   }
 
   function groupByDay(matches) {
@@ -109,8 +175,9 @@
     return groups;
   }
 
-  function renderMatch(m) {
-    var li = el("li", "match" + (m.featured ? " is-featured" : ""));
+  function renderMatch(m, now) {
+    var passed = isPassed(m, now);
+    var li = el("li", "match" + (m.featured ? " is-featured" : "") + (passed ? " is-passed" : ""));
 
     var time = el("span", "match-time", m.time || "");
     time.setAttribute("dir", "ltr");
@@ -123,6 +190,7 @@
     if (m.channel) meta.appendChild(el("span", "channel", m.channel));
     if (m.featured) meta.appendChild(el("span", "badge badge-featured", "משחק מרכזי"));
     if (m.exception) meta.appendChild(el("span", "badge badge-exception", "חריג"));
+    if (passed) meta.appendChild(el("span", "badge badge-passed", "הסתיים"));
     li.appendChild(meta);
 
     return li;
@@ -200,6 +268,11 @@
     else if (t.right > c.right) tabsEl.scrollLeft += t.right - c.right + 8;
   }
 
+  // Everything about "now" that affects the display, so periodic checks re-render only on change.
+  function timeKey(now) {
+    return now.date + "|" + data.matches.map(function (m) { return isPassed(m, now) ? "1" : "0"; }).join("");
+  }
+
   function render() {
     if (!tags.length) {
       leaguesEl.hidden = true;
@@ -209,22 +282,30 @@
       return;
     }
 
+    var now = israelNow();
+    lastTimeKey = timeKey(now);
+
     var active = tags[current];
     Array.prototype.forEach.call(tabsEl.children, function (tab, i) {
       var selected = i === current;
       tab.setAttribute("aria-selected", selected ? "true" : "false");
       tab.tabIndex = selected ? 0 : -1;
-      tab.querySelector(".count").textContent = matchesFor(tags[i].id).length;
+      tab.querySelector(".count").textContent = matchesFor(tags[i].id, now).length;
     });
     panel.setAttribute("aria-labelledby", "tab-" + current);
 
     panel.textContent = "";
 
+    if (isWeekOver(now)) {
+      panel.appendChild(el("p", "state", "אין משחקים להצגה מהיום והלאה."));
+      return;
+    }
+
     if (active.note) panel.appendChild(el("p", "tag-note", active.note));
 
-    var matches = matchesFor(active.id);
+    var matches = matchesFor(active.id, now);
     if (!matches.length) {
-      if (hasDisabledLeague() && unfilteredMatchesFor(active.id).length) {
+      if (hasDisabledLeague() && upcomingMatchesFor(active.id, now).length) {
         var empty = el("div", "state is-filtered");
         empty.appendChild(el("p", "state-text", "אין משחקים בליגות שנבחרו."));
         var reset = el("button", "reset-leagues", "הצג את כל הליגות");
@@ -232,7 +313,7 @@
         empty.appendChild(reset);
         panel.appendChild(empty);
       } else {
-        panel.appendChild(el("p", "state", "אין משחקים ב-" + active.label + " השבוע."));
+        panel.appendChild(el("p", "state", "אין משחקים ב-" + active.label + " מהיום והלאה."));
       }
       return;
     }
@@ -241,11 +322,22 @@
       var section = el("section", "day");
       if (g.day) section.appendChild(el("h2", "day-title", g.day));
       var list = el("ul", "matches");
-      g.items.forEach(function (m) { list.appendChild(renderMatch(m)); });
+      g.items.forEach(function (m) { list.appendChild(renderMatch(m, now)); });
       section.appendChild(list);
       panel.appendChild(section);
     });
   }
+
+  // Keep an open page up to date across midnight and kickoff+2h boundaries.
+  function refreshIfTimeChanged() {
+    if (!data || !tags.length) return;
+    if (timeKey(israelNow()) !== lastTimeKey) render();
+  }
+
+  setInterval(refreshIfTimeChanged, REFRESH_MS);
+  document.addEventListener("visibilitychange", function () {
+    if (!document.hidden) refreshIfTimeChanged();
+  });
 
   function select(index, focus) {
     if (!tags.length) return;

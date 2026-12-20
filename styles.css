@@ -264,6 +264,29 @@ body {
 .badge-featured { background: var(--featured-bg); color: var(--featured); }
 .badge-exception { background: var(--exception-bg); color: var(--exception); }
 
+/* Passed matches (2+ hours after kickoff today): muted but readable; badges keep their colors */
+.match.is-passed {
+  background: #ecefed;
+  border-color: #d8dedb;
+}
+
+.match.is-passed .match-time,
+.match.is-passed .match-name { color: #66736c; }
+
+.match.is-passed .competition { color: #66736c; }
+
+.match.is-passed .channel {
+  background: #e0e5e2;
+  color: #5d6b64;
+}
+
+.match.is-passed.is-featured { border-inline-start-color: #d3b27a; }
+
+.badge-passed {
+  background: #dde2df;
+  color: #4f5c55;
+}
+
 .state {
   margin: 24px 0;
   padding: 24px 16px;
