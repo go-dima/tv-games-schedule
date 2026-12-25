@@ -1,8 +1,8 @@
 {
-  "weekLabel": "18–24 בדצמבר 2026",
-  "windowNote": "17:00–20:00 שעון ישראל (חריגים עד 20:30)",
-  "updatedAt": "2026-12-19",
-  "footerNote": "בשלישי–חמישי (22–24/12) אין משחקים מהמסגרות האלה בחלון השעות. לוח השידורים מתעדכן מדי שישי בבוקר.",
+  "weekLabel": "25–31 בדצמבר 2026",
+  "windowNote": "17:00–20:00 שעון ישראל (חריגים עד 21:00)",
+  "updatedAt": "2026-12-25",
+  "footerNote": "ערוצי משחקי ליגת העל של רביעי (30/12) טרם פורסמו. בשישי (25/12), בשני (28/12) ובחמישי (31/12) אין משחקים מהמסגרות האלה בחלון השעות. לוח השידורים מתעדכן מדי שישי בבוקר.",
   "tags": [
     {
       "id": "tvclub",
@@ -22,23 +22,23 @@
   ],
   "matches": [
     {
-      "day": "שישי, 18/12",
-      "time": "19:30",
-      "competition": "סרייה א'",
-      "match": "פרוזינונה – לאציו",
-      "channel": "ONE2",
+      "day": "שבת, 26/12",
+      "time": "17:00",
+      "competition": "פרמייר ליג",
+      "match": "טוטנהאם – בורנמות'",
+      "channel": "ספורט 2",
       "availableOn": [
-        "freetv",
+        "charlton",
         "tvclub"
       ],
       "featured": false,
       "exception": false
     },
     {
-      "day": "שבת, 19/12",
+      "day": "שבת, 26/12",
       "time": "17:00",
       "competition": "פרמייר ליג",
-      "match": "מנצ'סטר סיטי – האל סיטי",
+      "match": "פולהאם – ברייטון",
       "channel": "ספורט 1",
       "availableOn": [
         "charlton",
@@ -48,10 +48,10 @@
       "exception": false
     },
     {
-      "day": "שבת, 19/12",
+      "day": "שבת, 26/12",
       "time": "17:00",
       "competition": "פרמייר ליג",
-      "match": "לידס יונייטד – פולהאם",
+      "match": "אברטון – סנדרלנד",
       "channel": "ספורט 4",
       "availableOn": [
         "charlton",
@@ -61,11 +61,24 @@
       "exception": false
     },
     {
-      "day": "שבת, 19/12",
-      "time": "17:15",
-      "competition": "לה ליגה",
-      "match": "ולנסיה – אספניול",
-      "channel": "ONE",
+      "day": "שבת, 26/12",
+      "time": "17:00",
+      "competition": "פרמייר ליג",
+      "match": "איפסוויץ' – ברנטפורד",
+      "channel": "ספורט 3",
+      "availableOn": [
+        "charlton",
+        "tvclub"
+      ],
+      "featured": false,
+      "exception": false
+    },
+    {
+      "day": "שבת, 26/12",
+      "time": "17:30",
+      "competition": "גביע המדינה",
+      "match": "מכבי חיפה – הפועל רעננה",
+      "channel": "ספורט 5",
       "availableOn": [
         "freetv",
         "tvclub"
@@ -74,10 +87,75 @@
       "exception": false
     },
     {
-      "day": "שבת, 19/12",
-      "time": "18:00",
+      "day": "שבת, 26/12",
+      "time": "19:30",
+      "competition": "פרמייר ליג",
+      "match": "האל – ליברפול",
+      "channel": "ספורט 1",
+      "availableOn": [
+        "charlton",
+        "tvclub"
+      ],
+      "featured": true,
+      "exception": false
+    },
+    {
+      "day": "שבת, 26/12",
+      "time": "20:00",
+      "competition": "גביע המדינה",
+      "match": "בית\"ר ירושלים – מ.ס. אשדוד",
+      "channel": "ספורט 5",
+      "availableOn": [
+        "freetv",
+        "tvclub"
+      ],
+      "featured": false,
+      "exception": false
+    },
+    {
+      "day": "ראשון, 27/12",
+      "time": "18:30",
+      "competition": "פרמייר ליג",
+      "match": "מנצ'סטר יונייטד – נוטינגהאם פורסט",
+      "channel": "ספורט 1",
+      "availableOn": [
+        "charlton",
+        "tvclub"
+      ],
+      "featured": false,
+      "exception": false
+    },
+    {
+      "day": "ראשון, 27/12",
+      "time": "20:00",
+      "competition": "גביע המדינה",
+      "match": "הפועל תל אביב – מכבי תל אביב",
+      "channel": "ספורט 5",
+      "availableOn": [
+        "freetv",
+        "tvclub"
+      ],
+      "featured": true,
+      "exception": false
+    },
+    {
+      "day": "ראשון, 27/12",
+      "time": "21:00",
+      "competition": "פרמייר ליג",
+      "match": "קריסטל פאלאס – ארסנל",
+      "channel": "ספורט 1",
+      "availableOn": [
+        "charlton",
+        "tvclub"
+      ],
+      "featured": true,
+      "exception": true
+    },
+    {
+      "day": "שלישי, 29/12",
+      "time": "19:30",
       "competition": "ליגת העל",
-      "match": "מכבי פתח תקווה – בני סכנין",
+      "match": "עירוני טבריה – מכבי פתח תקווה",
       "channel": "ספורט 5 סטארס",
       "availableOn": [
         "freetv",
@@ -87,157 +165,58 @@
       "exception": false
     },
     {
-      "day": "שבת, 19/12",
-      "time": "18:00",
+      "day": "שלישי, 29/12",
+      "time": "19:45",
       "competition": "ליגת העל",
-      "match": "עירוני טבריה – עירוני קריית שמונה",
-      "channel": "ספורט 5 לייב",
-      "availableOn": [
-        "freetv",
-        "tvclub"
-      ],
-      "featured": false,
-      "exception": false
-    },
-    {
-      "day": "שבת, 19/12",
-      "time": "19:00",
-      "competition": "סרייה א'",
-      "match": "מילאן – קומו",
-      "channel": "ספורט 4",
-      "availableOn": [
-        "charlton",
-        "tvclub"
-      ],
-      "featured": false,
-      "exception": false
-    },
-    {
-      "day": "שבת, 19/12",
-      "time": "19:30",
-      "competition": "פרמייר ליג",
-      "match": "ליברפול – טוטנהאם",
+      "match": "הפועל פתח תקווה – מכבי חיפה",
       "channel": "ספורט 1",
       "availableOn": [
         "charlton",
         "tvclub"
       ],
-      "featured": true,
-      "exception": false
-    },
-    {
-      "day": "שבת, 19/12",
-      "time": "19:30",
-      "competition": "בונדסליגה",
-      "match": "ר.ב. לייפציג – בורוסיה דורטמונד",
-      "channel": "ספורט 3",
-      "availableOn": [
-        "charlton",
-        "tvclub"
-      ],
-      "featured": true,
-      "exception": false
-    },
-    {
-      "day": "שבת, 19/12",
-      "time": "19:30",
-      "competition": "לה ליגה",
-      "match": "אוסאסונה – ויאריאל",
-      "channel": "ONE",
-      "availableOn": [
-        "freetv",
-        "tvclub"
-      ],
       "featured": false,
       "exception": false
     },
     {
-      "day": "שבת, 19/12",
-      "time": "19:30",
+      "day": "שלישי, 29/12",
+      "time": "20:00",
       "competition": "ליגת העל",
-      "match": "מכבי נתניה – בית\"ר ירושלים",
-      "channel": "ספורט 2",
-      "availableOn": [
-        "charlton",
-        "tvclub"
-      ],
-      "featured": true,
-      "exception": false
-    },
-    {
-      "day": "ראשון, 20/12",
-      "time": "17:15",
-      "competition": "לה ליגה",
-      "match": "סלטה ויגו – אתלטיקו מדריד",
-      "channel": "ONE",
-      "availableOn": [
-        "freetv",
-        "tvclub"
-      ],
-      "featured": true,
-      "exception": false
-    },
-    {
-      "day": "ראשון, 20/12",
-      "time": "18:30",
-      "competition": "פרמייר ליג",
-      "match": "ארסנל – מנצ'סטר יונייטד",
-      "channel": "ספורט 1",
-      "availableOn": [
-        "charlton",
-        "tvclub"
-      ],
-      "featured": true,
-      "exception": false
-    },
-    {
-      "day": "ראשון, 20/12",
-      "time": "19:00",
-      "competition": "סרייה א'",
-      "match": "גנואה – אודינזה",
-      "channel": "ספורט 6",
-      "availableOn": [
-        "charlton"
-      ],
-      "featured": false,
-      "exception": false
-    },
-    {
-      "day": "ראשון, 20/12",
-      "time": "19:30",
-      "competition": "לה ליגה",
-      "match": "אלאבס – אלצ'ה",
-      "channel": "ONE",
-      "availableOn": [
-        "freetv",
-        "tvclub"
-      ],
-      "featured": false,
-      "exception": false
-    },
-    {
-      "day": "ראשון, 20/12",
-      "time": "20:15",
-      "competition": "ליגת העל",
-      "match": "הפועל באר שבע – הפועל רמת גן",
+      "match": "בית\"ר ירושלים – בני סכנין",
       "channel": "ספורט 2",
       "availableOn": [
         "charlton",
         "tvclub"
       ],
       "featured": false,
-      "exception": true
+      "exception": false
     },
     {
-      "day": "שני, 21/12",
+      "day": "רביעי, 30/12",
+      "time": "19:45",
+      "competition": "ליגת העל",
+      "match": "הפועל חיפה – מכבי נתניה",
+      "channel": "טרם פורסם",
+      "availableOn": [],
+      "featured": false,
+      "exception": false
+    },
+    {
+      "day": "רביעי, 30/12",
+      "time": "20:00",
+      "competition": "ליגת העל",
+      "match": "הפועל רמת גן – הפועל תל אביב",
+      "channel": "טרם פורסם",
+      "availableOn": [],
+      "featured": false,
+      "exception": false
+    },
+    {
+      "day": "רביעי, 30/12",
       "time": "20:30",
       "competition": "ליגת העל",
-      "match": "מכבי חיפה – מכבי תל אביב",
-      "channel": "ספורט 5",
-      "availableOn": [
-        "freetv",
-        "tvclub"
-      ],
+      "match": "מכבי תל אביב – הפועל באר שבע",
+      "channel": "טרם פורסם",
+      "availableOn": [],
       "featured": true,
       "exception": true
     }
